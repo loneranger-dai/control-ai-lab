@@ -15,7 +15,6 @@ _netrc
 .ssh/
 .ollama/
 .huggingface/
-.codex/
 .streamlit/secrets.toml
 secrets/
 credentials.json
@@ -68,13 +67,11 @@ pytorch_model*.bin
 *.whl
 *.part
 
-# Generated experiments, logs and local maintenance scripts
+# Generated experiments and logs
 /artifacts/
-/PLAN.md
 *.log
-/scripts/auto_resume_codex.ps1
 
-# Keep small test fixtures in Git. Generate large ones in these directories.
+# Generated test data
 /tests/artifacts/
 /tests/data/large/
 /tests/fixtures/large/

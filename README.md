@@ -48,7 +48,7 @@ flowchart LR
 
 使用 Windows 11 x64、Python 3.12 x64（含 `py` 启动器）和 PowerShell。从 GitHub 克隆后，在空间充足的盘符下进入项目根目录。准备模型权重时还需要额外的下载和磁盘空间。
 
-如果本地脚本被 PowerShell 的执行策略拦截，且你已审阅脚本，可在当前会话运行 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`。组织的组策略优先。[PowerShell 执行策略](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+如果 PowerShell 默认策略拦截本地脚本，可先在当前会话执行 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`。
 
 ```powershell
 . .\scripts\env.ps1
@@ -69,7 +69,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-手动启动网页后，访问本机 `http://127.0.0.1:8501`。在侧栏选择「V5 高级实验」可切换到倒立摆和黑匣子。黑匣子读取 CLI 实验在 `artifacts/` 下生成的轨迹。
+手动启动网页后，访问本机 `http://127.0.0.1:8501`。在侧栏选择「V5 高级实验」可切换到倒立摆和黑匣子。黑匣子读取 CLI 实验在 `artifacts/` 下生成的轨迹，运行日志与导出报告也默认保存在 `artifacts/`。
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run web/app.py
@@ -98,18 +98,6 @@ Ollama 固定使用本机回环地址 `127.0.0.1:11434`。启动前在 PowerShel
 .\.venv\Scripts\python.exe -m control_lab.panda.validation_v4 ood
 .\.venv\Scripts\python.exe -m control_lab.panda.validation_v5
 ```
-
-## 效果展示
-
-| 建议素材 | 放置位置 | 建议画面 |
-| --- | --- | --- |
-| Panda 动态抓放 GIF | `docs/media/panda-dynamic-pick-place.gif` | 夹爪带载绕开移动球并把方块放到目标区 |
-| 倒立摆控制对照 | `docs/media/cartpole-mpc.png` | LQR 与 MPC 的位置曲线和轨道边界 |
-| 黑匣子复盘截图 | `docs/media/telemetry-replay.png` | 时间轴、选中帧指标和对应的诊断 |
-
-<!-- 素材准备好后可使用此引用。 ![Panda 动态抓放](docs/media/panda-dynamic-pick-place.gif) -->
-
-运行时生成的日志、轨迹和报告保存在 `artifacts/`。发布展示图时，把已检查的精选素材放在 `docs/media/`。
 
 ## 许可证与第三方资产
 

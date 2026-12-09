@@ -111,7 +111,7 @@ if (-not $tag -or -not (Test-Path -LiteralPath $manifest -PathType Leaf)) {
 }
 
 if (-not $tag -or $tag.digest -notlike '500a1f067a9f*' -or $tag.details.quantization_level -ne 'Q4_K_M') {
-    throw 'Model tag, digest, or quantization does not match PLAN.md.'
+    throw 'Model tag, digest, or quantization does not match the expected qwen3:8b Q4_K_M manifest.'
 }
 $actualDigest = (Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash.ToLowerInvariant()
 $contents = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
