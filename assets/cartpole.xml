@@ -1,0 +1,23 @@
+<mujoco model="cartpole">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4"/>
+  <visual><global offwidth="640" offheight="480"/></visual>
+  <worldbody>
+    <light pos="0 -1.5 2" dir="0 0 -1"/>
+    <camera name="side" pos="0 -2.7 .88" xyaxes="1 0 0 0 .22 1" fovy="43"/>
+    <geom name="floor" type="plane" size="3 3 .02" pos="0 0 -.03" rgba=".13 .18 .26 1"/>
+    <geom name="rail" type="box" size="2.6 .07 .017" pos="0 0 .12" rgba=".25 .38 .55 1"/>
+    <body name="cart" pos="0 0 .18">
+      <inertial pos="0 0 0" mass="1" diaginertia=".004 .014 .014"/>
+      <joint name="track" type="slide" axis="1 0 0" range="-2.6 2.6" damping=".08"/>
+      <geom type="box" size=".11 .08 .053" contype="0" conaffinity="0" rgba=".20 .55 .85 1"/>
+      <body name="pole" pos="0 0 .055">
+        <inertial pos="0 0 .28" mass=".19" diaginertia=".00497 .00497 .00004"/>
+        <joint name="hinge" type="hinge" axis="0 1 0" damping=".002"/>
+        <geom type="capsule" fromto="0 0 0 0 0 .56" size=".023" contype="0" conaffinity="0" rgba=".95 .52 .23 1"/>
+        <site name="tip" pos="0 0 .56" size=".036" rgba="1 .85 .42 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator><motor name="force" joint="track" gear="1" ctrlrange="-13 13" ctrllimited="true"/></actuator>
+</mujoco>
