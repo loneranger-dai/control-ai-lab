@@ -1,16 +1,18 @@
 # Control AI Lab
 
-个人用来学习控制算法和 MuJoCo 仿真的 Windows 实验仓库。包含滑台、倒立摆和 Franka Panda 几组实验，可以通过 CLI 或 Streamlit 看轨迹曲线、回放诊断和导出报告；也接了可选的本地 Ollama 接口，用来做参数尝试、任务预览和实验复盘。
+Personal sandbox for learning control algorithms and MuJoCo simulation on Windows. Started in December 2026, work in progress.
 
-## 包含的实验
+个人用来学习控制算法和 MuJoCo 仿真的 Windows 实验仓库（2026 年 12 月开始，仍在持续整理中）。包含滑台、倒立摆和 Franka Panda 几组实验，可以通过 CLI 或 Streamlit 看轨迹曲线、回放诊断和导出报告，也接了可选的本地 Ollama 接口做参数尝试与复盘。
 
-| 实验 | 可复现内容 |
-| --- | --- |
-| 单轴滑台 | PID 限幅与抗积分饱和、频域分析，以及同一噪声工况下的 PID 与 LQR＋卡尔曼滤波对照 |
-| 倒立摆 | 能量起摆与 LQR 稳摆、扰动恢复、带轨道和推力约束的滚动时域 MPC |
-| Panda | 关节跟踪、逆运动学、动态抓放、全身 QP-CBF、拟人臂避障、阻抗与计算力矩控制 |
-| 感知与复盘 | MuJoCo 离屏 RGB-D、球体定位与跟踪、逐帧遥测、Plotly 曲线和实验报告 |
-| 本地模型 | 用 JSON Schema 限定参数与动作输出，由仿真复算参数效果、程序生成遥测诊断，支持离线规则模式 |
+## Status
+
+| 模块 | 内容 | 当前阶段 |
+| --- | --- | --- |
+| 单轴滑台 | PID 限幅与抗积分饱和、频域分析、PID 与 LQR＋卡尔曼滤波对照 | 基础对照已跑通，配合课程整理推导 |
+| 倒立摆 | 能量起摆、LQR 稳摆、扰动恢复、带轨道和推力约束的滚动时域 MPC | 仿真与约束对照已跑通，持续学习 MPC 建模 |
+| Franka Panda | 关节跟踪、IK、动态抓放、全身 QP-CBF、拟人臂避障、阻抗与计算力矩控制 | 仿真流程可运行（含较多 AI 辅助实现），仍在逐步消化背后理论 |
+| 感知与复盘 | MuJoCo 离屏 RGB-D、球体定位跟踪、逐帧遥测、Plotly 曲线与报告 | 可复现并导出轨迹 |
+| 本地模型 | Ollama + JSON Schema 限定的参数建议与遥测诊断（支持离线规则模式） | 可选辅助实验 |
 
 ### 几组本机仿真记录
 
