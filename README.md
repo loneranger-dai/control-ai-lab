@@ -1,8 +1,8 @@
 # Control AI Lab
 
-一个面向控制算法学习与复现的 Windows 本地实验室。使用数值模型和 MuJoCo 运行滑台、倒立摆与 Franka Panda 实验，通过 CLI 或 Streamlit 查看轨迹、回放诊断和导出报告。Ollama 为调参、任务预览和复盘提供可选的本地模型接口。
+个人用来学习控制算法和 MuJoCo 仿真的 Windows 实验仓库。包含滑台、倒立摆和 Franka Panda 几组实验，可以通过 CLI 或 Streamlit 看轨迹曲线、回放诊断和导出报告；也接了可选的本地 Ollama 接口，用来做参数尝试、任务预览和实验复盘。
 
-## 核心特性
+## 包含的实验
 
 | 实验 | 可复现内容 |
 | --- | --- |
@@ -10,11 +10,14 @@
 | 倒立摆 | 能量起摆与 LQR 稳摆、扰动恢复、带轨道和推力约束的滚动时域 MPC |
 | Panda | 关节跟踪、逆运动学、动态抓放、全身 QP-CBF、拟人臂避障、阻抗与计算力矩控制 |
 | 感知与复盘 | MuJoCo 离屏 RGB-D、球体定位与跟踪、逐帧遥测、Plotly 曲线和实验报告 |
-| 本地模型 | 用 JSON Schema 限定参数与动作输出。仿真复算参数效果，程序生成基于遥测的诊断，支持离线规则模式 |
+| 本地模型 | 用 JSON Schema 限定参数与动作输出，由仿真复算参数效果、程序生成遥测诊断，支持离线规则模式 |
 
-在一组 ±0.296 m 的倒立摆轨道对照中，LQR 和 MPC 的小车峰值偏移分别为 0.307 m 和 0.282 m，MPC 在该仿真中无越界。在 30 组带深度噪声及短遮挡的 Panda 到达盲测中，RGB-D 全身控制加入逃逸策略后从 15 组完成增至 24 组，无碰撞场景从 30 组变为 29 组。
+### 几组本机仿真记录
 
-## 系统架构
+- **倒立摆轨道约束对照（±0.296 m）**：同一工况下 LQR 小车峰值偏移 0.307 m，MPC 为 0.282 m（无越界）。
+- **Panda 到达盲测（30 组，含深度噪声与短遮挡）**：RGB-D 全身控制加入逃逸策略后，完成数从 15/30 提升到 24/30，无碰撞场景为 29/30（原 30/30）。
+
+## 整体流程
 
 ```mermaid
 flowchart LR
@@ -33,14 +36,14 @@ flowchart LR
     Review -.-> Model
 ```
 
-## 技术栈
+## 依赖与环境
 
-- **数值与优化**　Python 3.12、NumPy、SciPy、python-control。
-- **物理与渲染**　MuJoCo 3.3.7、Pillow。Panda 模型由脚本从固定的 MuJoCo Menagerie 提交获取。
-- **界面与测试**　Streamlit、Plotly、pytest。
-- **可选本地推理**　Ollama 0.40.19、默认 `qwen3:8b`、jsonschema。项目不依赖 PyTorch。
+- **数值与优化**：Python 3.12、NumPy、SciPy、`python-control`
+- **物理与渲染**：MuJoCo 3.3.7、Pillow（Panda 模型由脚本从固定提交拉取自 MuJoCo Menagerie）
+- **界面与测试**：Streamlit、Plotly、`pytest`
+- **可选本地推理**：Ollama 0.40.19（默认 `qwen3:8b`）、`jsonschema`，不依赖 PyTorch
 
-完整的 Windows Python 依赖见 [锁文件](requirements-win-py312.lock)。程序、权重、缓存和实验产物由脚本放在项目目录下。
+完整的 Windows Python 依赖见 [锁文件](requirements-win-py312.lock)。程序、权重、缓存和实验产物默认都放在项目目录下。
 
 ## 快速开始
 
